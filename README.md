@@ -1,10 +1,21 @@
-# Employee Management System
+# Employee Management Backend API
 
-Full-stack Employee Management assignment built with a Node.js backend, MySQL database, and React frontend.
+Node.js backend assignment for employee management, built with Express, MySQL, and Sequelize.  
+An optional React frontend is also included in this repository only as a companion UI for demonstration and manual testing.
 
 ## Project Overview
 
-The application provides protected REST APIs for employee management and a React dashboard for login, employee listing, search, filtering, create, update, and delete operations.
+This project was primarily built to satisfy the backend assignment requirements:
+
+- User authentication with secure password hashing
+- Protected REST APIs using JWT
+- Employee CRUD operations
+- Search and filter support
+- MySQL database integration
+- Modular and scalable backend structure
+
+The backend exposes APIs for login, employee listing, employee creation, employee update, employee deletion, and employee detail retrieval.  
+The frontend is not required for the assignment, but it is included as an optional interface on top of the backend APIs.
 
 ## Tech Stack Used
 
@@ -13,7 +24,7 @@ The application provides protected REST APIs for employee management and a React
 - ORM: Sequelize
 - Authentication: JWT, bcrypt password hashing
 - Validation: express-validator
-- Frontend: React, Vite, CSS
+- Optional frontend: React, Vite, CSS
 
 ## Folder Structure
 
@@ -38,6 +49,9 @@ task/
       App.jsx              React screens and components
 ```
 
+Backend is the primary submission for this assignment.  
+`frontend/` is optional and can be ignored if you want to review only the backend deliverables.
+
 ## Database Details
 
 Database name: `employee_management`
@@ -47,6 +61,13 @@ Tables:
 - `users`: stores login users with hashed passwords.
 - `departments`: normalized department master table.
 - `employees`: stores employees and references `departments.id` through a foreign key.
+
+Database design notes:
+
+- Normalized structure with a separate `departments` table
+- Foreign key relationship from `employees.departmentId` to `departments.id`
+- Unique constraints for employee email and employee ID
+- Seeded admin user for login testing
 
 Schema file:
 
@@ -68,6 +89,8 @@ Password: Admin@123
 ```
 
 ## Setup Instructions
+
+### Backend Setup
 
 1. Configure backend environment:
 
@@ -113,7 +136,11 @@ Backend runs on:
 http://localhost:5000
 ```
 
-5. Configure and run frontend:
+### Optional Frontend Setup
+
+The frontend is not required for evaluating the assignment. It is included only as a lightweight UI for interacting with the backend APIs.
+
+1. Configure and run frontend:
 
 ```bash
 cd ../frontend
@@ -139,6 +166,12 @@ http://localhost:5000/api
 ### Authentication
 
 `POST /api/auth/login`
+
+Purpose:
+
+- Validates user credentials
+- Returns JWT token on success
+- Returns appropriate error response for invalid credentials
 
 Request:
 
@@ -172,6 +205,14 @@ Employee list query parameters:
 page, limit, search, status, departmentId
 ```
 
+Supported validations:
+
+- Required field validation
+- Email format validation
+- Mobile number format validation
+- Duplicate email handling
+- Protected route authorization
+
 Create employee request:
 
 ```json
@@ -201,6 +242,15 @@ backend/postman/README.md
 ```
 
 Run the Login request first. The collection stores the JWT token automatically for protected employee requests.
+
+## Submission Deliverables
+
+This repository includes the expected backend assignment deliverables:
+
+1. Source code
+2. `README.md`
+3. Database schema/script in `backend/database/`
+4. Postman collection documentation in `backend/postman/`
 
 ## Notes
 
